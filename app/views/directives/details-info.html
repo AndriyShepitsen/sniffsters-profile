@@ -1,65 +1,87 @@
-<div class="well">
+<div>
 	<div class="row">
-		<div class="col-sm-9">
-			<h3 class="italic">PERSONAL INFO</h3>
-		</div>
-
-		<div class="col-sm-1 pull-right">
-			<a class="right" ui-sref=".edit"><i class="fa fa-pencil light-gray"></i></a>
+		<div class="col-xs-1 pull-right" ng-show="home.isOwner">
+			<a class="edit-pencil right" ui-sref=".edit">
+			</a>
 		</div>
 	</div>
-	<h4>Kennel Name</h4>
+	<div sv-slider h="1200" ng-cloak>
+		<h3 class="sniff-head-info">PERSONAL INFO</h3>
+		<h4>Kennel Name</h4>
 
-	<p>{{ctrl.BreederProfile.KennelName}}</p>
+		<p>{{index.BreederProfile.KennelName}}</p>
 
-	<h4>Website</h4>
+		<p class="textMuted" ng-hide="index.BreederProfile.KennelName">What is your Kennel Name?</p>
 
-	<p>{{ctrl.BreederProfile.Website}}</p>
+		<h4>Website</h4>
 
-	<h4>Email</h4>
+		<p>{{index.BreederProfile.Website}}</p>
 
-	<p>{{ctrl.BreederProfile.Email}}</p>
+		<p class="textMuted" ng-hide="index.BreederProfile.Website">Your website?</p>
 
-	<h4>Phone</h4>
+		<div ng-show="index.BreederProfile.IsShowEmail">
+			<h4>Email</h4>
 
-	<p>{{ctrl.BreederProfile.Phone}}</p>
-	<br/>
-	<h4 class="italic">LOCATION</h4>
+			<p>{{index.BreederProfile.Email}}</p>
 
-	<h4>City</h4>
+			<p class="textMuted" ng-hide="index.BreederProfile.Email">Your Email?</p>
+		</div>
 
-	<p>{{ctrl.BreederProfile.City}}</p>
+		<div ng-hide="!home.isOwner && !index.BreederProfile.IsShowPhoneNumber">
+			<h4>Phone</h4>
 
-	<h4>Zip</h4>
+			<p>{{index.BreederProfile.Phone}}</p>
 
-	<p>{{ctrl.BreederProfile.Zip}}</p>
+			<p class="textMuted" ng-hide="index.BreederProfile.Phone">What is your phone number?</p>
+		</div>
 
-	<h4>State</h4>
+		<h3 class="sniff-head-info">LOCATION</h3>
 
-	<p>{{ctrl.BreederProfile.State}}</p>
+		<h4>City</h4>
 
-	<br/>
+		<p>{{index.BreederProfile.City}}</p>
 
-	<h4 class="italic">SPECIFICS</h4>
-	<!--<div ui-view="info"></div>-->
+		<p class="textMuted" ng-hide="index.BreederProfile.City">What is your city?</p>
 
-	<h4>Certifications</h4>
+		<h4>Zip</h4>
 
-	<p ng-repeat="c in ctrl.BreederProfile.Certifications">
-		{{c.Title}} - {{c.isActive | boolString}}
-	</p>
+		<p>{{index.BreederProfile.Zip}}</p>
 
-	<h4>Vet Services</h4>
+		<p class="textMuted" ng-hide="index.BreederProfile.Zip">Your zip?</p>
 
-	<p>{{ctrl.BreederProfile.VetServices|boolString}}</p>
+		<h4>State</h4>
 
-	<h4>Insurance</h4>
+		<p>{{index.BreederProfile.State}}</p>
 
-	<p ng-repeat="c in ctrl.BreederProfile.Insurances">
-		{{c.Title}} - {{c.isActive | boolString}}
-	</p>
+		<p class="textMuted" ng-hide="index.BreederProfile.State">Your state?</p>
 
-	<h4>Shipping</h4>
+		<h3 class="sniff-head-info">SPECIFICS</h3>
+		<!--<div ui-view="info"></div>-->
 
-	<p>{{ctrl.BreederProfile.Shipping|boolString}}</p>
+		<h4>Certifications</h4>
+
+		<p>
+			{{index.BreederProfile.Certifications}}
+		</p>
+
+		<p class="textMuted" ng-hide="index.BreederProfile.Certifications">Add your certifications.</p>
+
+		<h4>Vet Services</h4>
+
+		<p>{{index.BreederProfile.VetServices|boolString}}</p>
+
+		<p class="textMuted" ng-hide="index.BreederProfile.VetServices">Do you provide any vet services?</p>
+
+		<h4>Insurance</h4>
+
+		<p ng-bind="index.BreederProfile.Insurances">
+		</p>
+
+		<p class="textMuted" ng-hide="index.BreederProfile.Insurances">Do you offer insurances?</p>
+
+		<h4>Shipping</h4>
+
+		<p>{{index.BreederProfile.Shipping|boolString}}</p>
+	</div>
+
 </div>

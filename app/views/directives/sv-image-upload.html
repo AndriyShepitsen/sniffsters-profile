@@ -1,0 +1,39 @@
+<div class="img-upload-container">
+	<div ng-class="{well:!isDragHidden}" ng-hide="!isMult && isFileChosen">
+		<div ng-hide="isDragHidden" class="panel panel-default drag-file text-center"
+		     ng-file-drop="onFileSelect($files)">
+			<h6 class="textMuted">Photo 3MB max JPG, PNG, GIF </h6>
+
+			<div class="drag-file-content">
+				<img class="drag-file-img" ng-src="../../img/photo-icon.png" alt="Photo Icon">
+				<h5 class="drag-photos"> drag photos here </h5>
+			</div>
+		</div>
+		<div class="text-center">
+			<label ng-class="{'text-muted':!newLitterForm}" class="fileContainer ">
+				<button class="btn btn-default btn-choose btn-sniff-md"
+				<i class="fa fa-camera"></i>
+				{{btnTitle}}
+				</button>
+
+				<input ng-show="isMult" class="panel panel-default" type="file" ng-file-select="onFileSelect($files)"
+				       acceptaccept="image/*" multiple>
+
+				<input ng-hide='isMult' class="panel panel-default" type="file" ng-file-select="onFileSelect($files)"
+				       acceptaccept="image/*">
+			</label>
+		</div>
+	</div>
+	<ul class="list-unstyled">
+		<li ng-repeat="i in files">
+			<sv-image fire-ref='fireRef'
+			          is-mult='isMult'
+			          close-modal="closeModal()"
+			          i="i"
+			          index="$index"
+			          on-file-select="onFileSelect($files,index)"
+			          width="width" height="height">
+			</sv-image>
+		</li>
+	</ul>
+</div>

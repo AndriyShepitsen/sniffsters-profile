@@ -2,7 +2,6 @@
 'use strict';
 var LIVERELOAD_PORT = 35729;
 var lrSnippet = require('connect-livereload')({ port: LIVERELOAD_PORT });
-var minify = require('html-minify').minify;
 
 var mountFolder = function (connect, dir) {
     return connect.static(require('path').resolve(dir));
@@ -29,7 +28,9 @@ var removeFromInside = function (target, remove) {
     return target;
 }
 
-
+var _ = require('underscore');
+_.str = require('underscore.string');
+_.str.include('Underscore.string', 'string');
 // # Globbing
 // for performance reasons we're only matching one level down:
 // 'test/spec/{,*/}*.js'
@@ -80,8 +81,8 @@ module.exports = function (grunt) {
                 tasks: ['coffee:test']
             },
             typescript: {
-                files: ['<%= yeoman.app %>/scripts/{,*/}*.ts'],
-                tasks: ['typescript:same']
+                files: ['<%= yeoman.app %>/scripts/{,*/}*.ts']
+//                tasks: ['typescript:same']
             },
             livereload: {
                 options: {
@@ -193,10 +194,10 @@ module.exports = function (grunt) {
                 options: {
                     module: 'amd', //or commonjs
                     target: 'es5', //or es3/es5
-                    basePath: '<%= yeoman.app %>/scripts'
-                    // sourcemap: true,
-                    // fullSourceMapPath: true,
-                    // declaration: true,
+                    basePath: '<%= yeoman.app %>/scripts',
+                    sourcemap: true,
+                    fullSourceMapPath: true,
+                    declaration: true
                 }
             },
             same: {
@@ -206,9 +207,9 @@ module.exports = function (grunt) {
                     module: 'amd', //or commonjs
                     target: 'es5', //or es3/es5
                     basePath: '<%= yeoman.app %>/scripts',
-                    sourcemap: false,
-                    fullSourceMapPath: false
-                    // declaration: true,
+                    sourceMap: false
+//                    fullSourceMapPath: true,
+//                    declaration: true
                 }
             }
 
@@ -243,18 +244,18 @@ module.exports = function (grunt) {
                 dirs: ['<%= yeoman.dist %>']
             }
         },
-        imagemin: {
-            dist: {
-                files: [
-                    {
-                        expand: true,
-                        cwd: '<%= yeoman.app %>/images',
-                        src: '{,*/}*.{png,jpg,jpeg}',
-                        dest: '<%= yeoman.dist %>/images'
-                    }
-                ]
-            }
-        },
+//        imagemin: {
+//            dist: {
+//                files: [
+//                    {
+//                        expand: true,
+//                        cwd: '<%= yeoman.app %>/images',
+//                        src: '{,*/}*.{png,jpg,jpeg}',
+//                        dest: '<%= yeoman.dist %>/images'
+//                    }
+//                ]
+//            }
+//        },
         svgmin: {
             dist: {
                 files: [
@@ -276,9 +277,7 @@ module.exports = function (grunt) {
                 dest: 'app/styles/',
                 ext: '.min.css'
             }
-        }
-
-        ,
+        },
         // Put files not handled in other tasks here
         copy: {
             dist: {
@@ -309,8 +308,8 @@ module.exports = function (grunt) {
         },
         concurrent: {
             server: [
-                'coffee:dist',
-                'typescript:same'
+                'coffee:dist'
+//                'typescript:same'
             ],
             test: [
                 'coffee',
@@ -318,9 +317,9 @@ module.exports = function (grunt) {
             ],
             dist: [
                 'coffee',
-                'typescript:same',
-                'typescript:tf',
-                'imagemin',
+//                'typescript:same',
+//                'typescript:tf',
+//                'imagemin',
                 'svgmin',
                 'htmlmin'
             ]
@@ -375,7 +374,22 @@ module.exports = function (grunt) {
                 src: ['vs/{,*/}*.js' ],
                 dest: 'app/profile.js'
             }
+        },
+        ftp: {
+            options: {
+                host: "waws-prod-ch1-001.ftp.azurewebsites.windows.net",
+                user: "sniffsters\\elenasearcy",
+                pass: "3z&YXF7eNrvf",
+                port: 21
+            },
+            upload: {
+                files: [
+                    {"site/wwwroot/Scripts/app/profile/": 'profile.js'},
+                    {"site/wwwroot/Scripts/app/profile/": 'templates.cshtml'}
+                ]
+            }
         }
+
 
 
 
@@ -433,6 +447,7 @@ module.exports = function (grunt) {
             }
         }
 
+
         var dirFolder = 'app/views/directives';
 
         grunt.file.recurse(dirFolder, function (file) {
@@ -456,13 +471,13 @@ module.exports = function (grunt) {
 
         grunt.task.run('cssmin');
         var tempFile = grunt.file.read('templates.cshtml');
-        var cssFile = '<style>'+grunt.file.read('app/styles/profile.min.css')+'</style>';
+        var cssFile = '<style>' + grunt.file.read('app/styles/Profile.min.css') + '</style>';
 
         var fileContent = tempFile + cssFile;
 
 
-        fileContent= fileContent.replace(/imgdir\//g, '/Scripts/app/profile/app/imgdir/');
-        fileContent= fileContent.replace(/..\/..\/img\//g, '/Scripts/app/profile/app/img/');
+        fileContent = fileContent.replace(/imgdir\//g, '/Scripts/app/profile/app/imgdir/');
+        fileContent = fileContent.replace(/..\/..\/img\//g, '/Scripts/app/profile/app/img/');
 
         grunt.file.write('templates.cshtml', fileContent);
 
@@ -478,7 +493,7 @@ module.exports = function (grunt) {
         }
     });
     grunt.registerTask('vs', function () {
-        grunt.task.run('typescript:same');
+//        grunt.task.run('typescript:same');
         grunt.task.run(['ngmin']);
         grunt.task.run(['move-app-to-z']);
         grunt.task.run(['uglify:minvs']);
@@ -487,6 +502,7 @@ module.exports = function (grunt) {
         grunt.task.run(['templates']);
         grunt.task.run(['addcss']);
         grunt.task.run(['clean']);
+        grunt.task.run(['ftp']);
 
     });
 
@@ -511,25 +527,20 @@ module.exports = function (grunt) {
 
 ////////////////
 
-//     Specs   //
-        var sd = 'test/spec/controllers/';
-        var st = 'CtrlSpec.ts';
-        var spec = grunt.file.read('templates/spec.tpl');
-        var specr = spec.replace(/#name#/g, name).replace(/#lname#/g, lname);
 
 ////////////////
 
         // register
         var ref = '/// <reference path="controllers/' + name + 'Ctrl.ts" />\r\n';
         var reg = 'profile.controller("' + name + 'Ctrl", ' + name + 'Ctrl);\r\n';
-        var state = '\t\t\t\t.state("' + lname + '", {\r\n' +
-            '\t\t\t\t\turl: "/profile/' + lname + '", \r\n' +
+        var state = '\t\t\t\t.state("' + _.str.dasherize(lname) + '", {\r\n' +
+            '\t\t\t\t\turl: "/' + _.str.dasherize(lname) + '", \r\n' +
             '\t\t\t\t\tcontroller:"' + name + 'Ctrl",\r\n' +
-            '\t\t\t\t\ttemplateUrl: "../views/profile-' + lname + '.html"\r\n' +
+            '\t\t\t\t\ttemplateUrl: "../views/' + _.str.dasherize(lname) + '.html"\r\n' +
             '\t\t\t\t})\r\n';
 
         var apath = 'app/scripts/app.ts';
-        var tpath = 'app/views/profile-' + lname + '.html';
+        var tpath = 'app/views/' + _.str.dasherize(lname) + '.html';
         var app = grunt.file.read(apath);
         if (rm) {
             app = removeFromInside(app, ref);
@@ -559,15 +570,12 @@ module.exports = function (grunt) {
 
         if (rm) {
             var file = d + name + t;
-            var sfile = sd + name + st;
 
             delFileDep(file);
-            delFileDep(sfile);
 
             grunt.file.delete(tpath);
         } else {
             grunt.file.write(d + name + t, ctrlr);
-            grunt.file.write(sd + name + st, specr);
             grunt.file.write(tpath, grunt.file.read("templates/ctrl-template.tpl"));
         }
         grunt.file.write(apath, app);
@@ -596,13 +604,6 @@ module.exports = function (grunt) {
 
 ////////////////
 
-//     Specs   //
-        var sd = 'test/spec/services/';
-        var st = 'ServiceSpec.ts';
-        var specserv = grunt.file.read('templates/spec-serv.tpl');
-        var specrserv = specserv.replace(/#name#/g, name).replace(/#lname#/g, lname);
-
-////////////////
 
         // register
         var ref = '/// <reference path="services/' + name + 'Service.ts" />\r\n';
@@ -644,7 +645,6 @@ module.exports = function (grunt) {
 
         } else {
             grunt.file.write(d + name + t, servr);
-            grunt.file.write(sd + name + st, specrserv);
         }
         grunt.file.write(apath, app);
         grunt.file.write(ipath, indf);
@@ -671,11 +671,6 @@ module.exports = function (grunt) {
 
 ////////////////
 
-//     Specs   //
-        var sd = 'test/spec/filters/';
-        var st = 'Spec.ts';
-        var filtspec = grunt.file.read('templates/spec-filt.tpl');
-        var filtspecr = filtspec.replace(/#name#/g, name);
 
 ////////////////
 
@@ -721,7 +716,6 @@ module.exports = function (grunt) {
 
         } else {
             grunt.file.write(d + name + t, filtr);
-            grunt.file.write(sd + name + st, filtspecr);
         }
         grunt.file.write(apath, app);
         grunt.file.write(ipath, indf);
@@ -738,7 +732,7 @@ module.exports = function (grunt) {
 
         var d = 'app/scripts/directives/';
         var directive = grunt.file.read('templates/dir.tpl');
-
+        dname = 'sv-' + _.str.dasherize(dname);
         var dnames = dname.toLowerCase().split('-');
 
         var uname = '', lname = '', jname = '';
@@ -778,13 +772,6 @@ module.exports = function (grunt) {
         var reg = 'profile.directive("' + jname + '", ' + jname + ');\r\n';
 ////////////////
 
-//     Specs   //
-//        var sd = 'test/spec/directive/';
-//        var st = 'Spec.ts';
-//        var spec = grunt.file.read('templates/spec.tpl');
-//        var specr = spec.replace(/#name#/g, name).replace(/#lname#/g, lname);
-
-////////////////
 
         // register
         var ref = '/// <reference path="directives/' + jname + '.ts" />\r\n';

@@ -1,44 +1,61 @@
 <div>
 	<div class="row">
-		<div class="col-sm-9">
-			<h3 class="italic">ABOUT</h3>
-		</div>
-
-		<div class="col-sm-1 pull-right">
-			<a class="right" ui-sref=".edit"><i class="fa fa-pencil light-gray"></i></a>
+		<div class="col-xs-1 pull-right">
+			<a class="right edit-pencil"
+			   ng-show="home.isOwner" ui-sref=".edit">
+			</a>
 		</div>
 	</div>
-	<h4>KENNEL NAME</h4>
+	<div sv-slider h="1200" ng-cloak>
+		<h3 class="sniff-head-info">KENNEL NAME</h3>
 
-	<p>{{ctrl.BreederProfile.KennelName}}</p>
+		<p>{{index.BreederProfile.KennelName}}</p>
 
-	<h4>Your Story</h4>
+		<p class="textMuted" ng-hide="index.BreederProfile.KennelName">What is your Kennel Name?</p>
 
-	<p>{{ctrl.BreederProfile.Story}}</p>
+		<h3 class="sniff-head-info">Your Story</h3>
 
+		<p class="txt-subhead">{{index.BreederProfile.Story}}</p>
 
-	<h3>PARENTS</h3>
-	<hr/>
-	<h4>About Parents</h4>
+		<p class="textMuted" ng-hide="index.BreederProfile.Story">We would love to get to know you! What is your
+			story?</p>
 
-	<p>{{ctrl.BreederProfile.Parents}}</p>
+		<h3 class="sniff-head-info">PARENTS</h3>
 
+		<h4 class="sniff-subhead">About Parents</h4>
 
-	<h4>Boys</h4>
+		<p>{{index.BreederProfile.Parents}}</p>
 
-	<p>{{ctrl.BreederProfile.Boys}}</p>
-
-	<h4>Girls</h4>
-
-	<p>{{ctrl.BreederProfile.Girls}}</p>
+		<p class="textMuted" ng-hide="index.BreederProfile.Parents">Lets talk about the parents.</p>
 
 
-	<h3>ADDITIONAL INFO</h3>
-	<hr/>
-	<p>{{ctrl.BreederProfile.AddInfo}}</p>
+		<h4 class="sniff-subhead">Boys</h4>
+
+		<p>{{index.BreederProfile.Boys}}</p>
+
+		<p class="textMuted" ng-hide="index.BreederProfile.Boys">Who are your studs?</p>
+
+		<h4 class="sniff-subhead">Girls</h4>
+
+		<p>{{index.BreederProfile.Girls}}</p>
+
+		<p class="textMuted" ng-hide="index.BreederProfile.Girls">Who about the dams?</p>
 
 
-	<!--<div ui-view="info"></div>-->
+		<h3 class="sniff-head-info">ADDITIONAL INFO</h3>
 
+		<p>{{index.BreederProfile.AddInfo}}</p>
+
+		<p class="textMuted" ng-hide="index.BreederProfile.AddInfo">Anything else you'd like add?</p>
+
+		<!--<div ui-view="info"></div>-->
+		<h3 class="sniff-head-info"> Breeds</h3>
+
+		<ul class="list-unstyled">
+			<li ng-repeat="b in index.BreederProfile.breeds">
+				{{b}}
+			</li>
+		</ul>
+	</div>
 </div>
 

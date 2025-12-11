@@ -1,21 +1,6 @@
 /// <reference path="../app.ts" />
 
-interface IAboutInfoEdit extends ng.IScope {
-    test:string;
-    IsEdit:Boolean;
-    Save:() => void;
-    Cancel:() => void;
-    SaveKennelName:() => void;
-
-    ctrl:IndexCtrl;
-    KennelNameValid:boolean;
-    KennelNameValidityCheck:() => boolean;
-    form:HTMLFormElement;
-
-    SaveAboutParents:() => void;
-}
-
-var aboutInfoEdit:() => ng.IDirective = () => {
+var aboutInfoEdit = () => {
 
     return{
         restrict: 'E',
@@ -25,9 +10,34 @@ var aboutInfoEdit:() => ng.IDirective = () => {
         replace: true,
         scope: {
             ctrl: '=',
-
+            isOwner: '=',
             text: '@',
-            func: '&'
+            func: '&',
+            home: '=',
+            breedsa: '='
+        },
+        controller($scope, $stateParams, $firebase, $modal) {
+
+
+//            var id = $stateParams.id;
+            var id = $scope.home.FireProcess($stateParams.uname);
+            $scope.newBreed = {};
+
+            $scope.addNewBreeds = (breeds:string[])=> {
+                breeds.forEach((breedName)=> {
+                    $scope.breeds.$add(breedName);
+                })
+                $scope.breeder.breeds = [];
+
+            }
+            $scope.popoverDelete = {
+                "title": "Delete?",
+                template: '../../views/modals/delete-confirmation.html'
+            };
+            $scope.remove = (key:string)=> {
+                $scope.breeds.$remove(key);
+            }
+            $scope.breeds = $firebase(new Firebase($scope.home.MainUrl + "/breeders/" + id + '/profile/breeds'));
         },
         link: (scope, element:ng.IAugmentedJQuery, attrs:ng.IAttributes) => {
 //            SCOPE (USE just {{test}} . )

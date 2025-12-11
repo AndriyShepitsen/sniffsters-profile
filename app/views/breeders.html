@@ -1,0 +1,131 @@
+<h2 class="sniff-head-info">Breeders</h2>
+
+<hr/>
+<div class="row">
+	<div class="col-xs-12">
+		<h4>Search result for:</h4>
+
+		<p class="searchResult">
+		<ul class="list-inline">
+			<li><em>Breed:</em>
+				{{searchBreed || 'all breeds'}}
+			</li>
+			<li><em>Location:</em>
+				{{searchLocation || 'all locations'}}
+			</li>
+		</ul>
+		</p>
+
+		<!-- PUT DIRECTIVES BELOW -->
+	</div>
+</div>
+<br/>
+<h4 class="text-warning" ng-hide="isDataLoading || breeders.length">No Results Found</h4>
+<div ng-show="isDataLoading">
+	<sv-spinner></sv-spinner>
+</div>
+<div class="well" sv-slider h="1780" ng-show="!isDataLoading && breeders.length">
+
+	<button type="button" class="btn btn-default btn-search-panel"
+	        ng-model="sortFeature.val"
+	        ng-options="sort.val as sort.name for sort in sortBy"
+	        placeholder="Sort By"
+	        bs-select>
+		Sort By
+	</button>
+	<!--{{sortFeature.val}}-->
+	<div class="searchBreederDescription">
+		<ul class="list-unstyled" ng-cloak>
+			<li class="shuffle-animation" ng-repeat="b in breeders|orderBy:sortFeature.val">
+				<hr/>
+				<div class="row">
+					<div class="col-md-3">
+						<div class="thumbnail thPictureSmall">
+							<a ui-sref="user.profile.about1({uname:b.profile.UserName})">
+								<img ng-show="(b.profile.images.avatar|orderByPriority)[0]"
+								     ng-src="{{(b.profile.images.avatar|orderByPriority)[0]}}" alt="">
+								<img ng-hide="(b.profile.images.avatar|orderByPriority)[0]"
+								     ng-src="../imgdir/default/myimg/mainpic.jpg" alt="">
+							</a>
+						</div>
+						<div class="rating-container">
+							<angular-ratings ng-model="b.rating"></angular-ratings>
+						</div>
+					</div>
+					<div class="col-md-5">
+						<div class="">
+							<h3 class="text-info breederName">
+								<a ui-sref="user.profile.about1({uname:b.profile.UserName})">
+									{{b.profile.FirstName}} {{b.profile.LastName}}
+								</a>
+							</h3>
+
+							<h4 class="hBreederWebsite">
+								<a class="text-muted" href="#">
+									{{b.profile.Website}}
+								</a>
+							</h4>
+
+							<ul class="list-unstyled ulBreederCard">
+								<li>
+									<strong>Available litters:</strong>
+									{{b.LittersNumber}}
+								</li>
+								<li>
+									<strong>Vet services:</strong>
+									<span ng-show="!IsEdit">{{index.BreederProfile.VetServices|boolString}}</span>
+
+									<div>
+									</div>
+								</li>
+								<li>
+									<strong>Shipping:</strong>
+									<span ng-show="!IsEdit">{{index.BreederProfile.Shipping|boolString}}</span>
+
+								</li>
+							</ul>
+							<br/>
+						</div>
+					</div>
+
+					<div class="col-md-4">
+						<ul class="list-unstyled ulBreederCard text-right">
+							<li class="cityState">
+								{{b.profile.City}}, {{b.profile.State}}
+							</li>
+							<li ng-show="b.profile.IsShowPhoneNumber">
+								{{b.profile.Phone}}
+							</li>
+							<li ng-show="b.profile.IsShowEmail">
+								{{b.profile.Email}}
+							</li>
+						</ul>
+					</div>
+
+					<ul class="list-inline pull-right">
+						<li>
+							<sv-contact-modal></sv-contact-modal>
+						</li>
+						<li ng-show="home.userName && home.userName!=b.profile.UserName">
+							<button class="btn btn-link sniff-head-sm"
+							        ng-hide="home.Followings.indexOf(b.profile.UserName)>-1" role="button"
+							        ng-click="home.followUser(home.nickName,b.profile.UserName)">
+								Follow +
+							</button>
+
+							<button class="btn btn-link sniff-head-sm"
+							        ng-show="home.Followings.indexOf(b.profile.UserName)>-1" role="button"
+							        ng-click="home.unFollowUser(home.nickName,b.profile.UserName)">
+								UnFollow -
+							</button>
+
+						</li>
+					</ul>
+
+				</div>
+				<!--r:{{b.rating}}<br/>-->
+				<!--ln:{{b.LittersNumber}}-->
+			</li>
+		</ul>
+	</div>
+</div>

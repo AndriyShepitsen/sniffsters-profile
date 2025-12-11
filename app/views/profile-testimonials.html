@@ -1,3 +1,102 @@
 <div ui-view>
-	<testimonials-info ctrl="testimonials"></testimonials-info>
+	<div class="text-right">
+
+		<button class="btn btn-link"
+		        ng-show="testimonials.FeedbacksNew.length>0"
+		        ng-click="testimonials.cancelNew(); form.setPristine()">Cancel
+		</button>
+		<button class="btn btn-link"
+		        ng-show="testimonials.FeedbacksNew.length>0"
+		        ng-disabled="isOk"
+		        ng-click="testimonials.saveNewTestimonials(); form.setPristine()">Save All
+		</button>
+		<button class="btn btn-link"
+		        ng-show="home.userName && home.isOwner"
+		        ng-click="testimonials.addNewTestimonial()">Add New
+		</button>
+		<button class="btn btn-link"
+		        ng-show="home.userName && !home.isOwner"
+		        ng-click="testimonials.addNewTestimonial()">Leave feedback
+		</button>
+	</div>
+
+	<div class="row" ng-show="testimonials.FeedbacksNew.length>0">
+		<div class="col-xs-12">
+			<ul class="list-unstyled">
+				<li ng-repeat="feedback in testimonials.FeedbacksNew" class="bouncy-slide-down">
+					<!--<feedback-info is-owner="home.isOwner" f="f"></feedback-info>-->
+					<form action="" role="form" name="form" id="form" novalidate>
+						<div class="form-group has-feedback"
+						     ng-class="{'has-error':form.clientName.$invalid}">
+							<label for="clientName" class="subheadlabel control-label">Name:</label>
+							<span class="textMuted" ng-show="home.isOwner">Required</span>
+			<span ng-show="form.clientName.$error.maxlength"
+			      class="text text-danger pull-right maxSymb">
+				Max 250 symbols!
+			</span>
+							<input id="clientName" name="clientName" class="form-control"
+							       ng-model="feedback.ClientName"
+							       ng-disabled="!home.isOwner"
+							       name="clientName"
+							       ng-maxlength="250"
+							       type="text"
+							       required/>
+						</div>
+						<div class="form-group has-feedback">
+							<label for="clientName" class="subheadlabel control-label">Rating:</label>
+							<span class="textMuted">Optional</span>
+							<angular-ratings notify-url="notify.json" notify-id="id"
+							                 ng-model="feedback.Evaluation">
+							</angular-ratings>
+						</div>
+						<div class="form-group has-feedback"
+						     ng-class="{'has-error':form.feedbackBody.$invalid}">
+							<label for="feedbackBody" class="coltrol-label">Feedback:</label>
+							<span class="textMuted">Required</span>
+			<span class="text text-danger pull-right maxSymb"
+			      ng-show="form.feedbackBody.$error.maxlength">
+				Max 500 symbols!
+			</span>
+							<textarea rows="5" cols="30" name="feedbackBody" id="feedbackBody" class="form-control"
+							          ng-model="feedback.FeedbackBody"
+							          ng-maxlength="500"
+							          required/>
+							</textarea>
+						</div>
+					</form>
+				</li>
+			</ul>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-xs-12">
+			<h3 ng-show="feedbacks.length" class="sniff-head-info">WHAT DO YOUR CLIENTS SAY?</h3>
+
+			<hr/>
+			<h3 class="text-warning" ng-show="!(feedbacks | orderByPriority).length">This breeder does not have
+				testimonials yet.</h3>
+		</div>
+	</div>
+	<ul class="list-unstyled">
+		<li ng-repeat="f in feedbacks|orderByPriority|orderBy:'-AddedAt'">
+			<ul class="list-inline pull-right btn-feedback-wrapper" ng-show="home.isOwner">
+				<li>
+					<button class="btn-link del-feedback"
+					        data-content="{{popover.content}}"
+					        data-title="Delete forever?"
+					        data-template="../views/modals/delete-confirmation.html"
+					        data-key="{{f.$id}}"
+					        data-animation="am-flip-x"
+					        bs-popover="popoverDelete">
+						Delete feedback
+					</button>
+				</li>
+				<li>
+					<a class="edit-pencil" ui-sref="user.profile.testimonials5.edit({id:f.$id})">
+					</a>
+				</li>
+			</ul>
+			<feedback f="f"></feedback>
+		</li>
+	</ul>
 </div>

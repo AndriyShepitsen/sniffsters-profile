@@ -5,59 +5,37 @@ interface IPhotoGallery extends ng.IScope {
     userName:string;
 }
 
-var photoGallery:() => ng.IDirective = () => {
+var photoGallery:(data) => ng.IDirective = () => {
 
     return{
         restrict: 'E',
         templateUrl: 'views/directives/photo-gallery.html',
         // replace directive tag with template info
         replace: true,
-        controller: ($scope, $modal, DataService:DataService, $stateParams, $state) => {
-            $scope.tempPhoto = [];
-            var index=0;
-            //iterating over arrey of photos of selected gallery
-            $scope.photosCtrl.SelectedGallery.Photos.forEach((photo) =>  {
-            //move photo from main ctrl to temp empty arrey
-                $scope.tempPhoto.push(photo);
-                $scope.photosCtrl.SelectedGallery.Photos.splice(index++, 1);
-            });
-            //iterate over temp arrey, take each element and put it back
-            $scope.tempPhoto.forEach((photo) => {
-                    $scope.photosCtrl.SelectedGallery.Photos.push(photo);
-            });
+        controller: ($scope, $firebase, $modal, DataService:DataService, $stateParams, $state, toastr) => {
+            $scope.home.isLoadFinished = false;
 
-            $scope.delGallery = () => {
-
-                var modalInstance = $modal.open({
-                    template: "<div><div class=\"modal-body\"> Delete this gallery?</div><div class=\"modal-footer\"><button class=\"btn btn-primary\" ng-click=\"ok()\">OK</button><button class=\"btn btn-warning\" ng-click=\"cancel()\">Cancel</button></div></div>",
-                    size: 'sm',
-                    controller: ($scope, $modalInstance) => {
-                        $scope.ok = () => {
-                            $modalInstance.close(true)
-                        }
-
-                        $scope.cancel = () => {
-                            $modalInstance.close(false)
-                        }
-                    }
-
-                });
-                modalInstance.result.then((confirmation:boolean) => {
-                    if (confirmation) {
-                        DataService.deleteGallery($scope.photosCtrl.SelectedGallery.Id)
-                            .then(() => {
-//                        Success
-//                        1. Delete Gallery from Array
-                                var id = $stateParams.id;
-                                $scope.photosCtrl.Galleries.splice(id, 1);
-//                        2. Navigate to List of Galleries
-                                $state.go('profile.photos2',{});
-                            })
+            var galleryId = $stateParams.id;
+            var username = $scope.home.FireProcess($stateParams.uname);
+            var galleryUrl = $scope.home.MainUrl + 'breeders/' + username + '/galleries/' + galleryId;
+            $scope.gallery = $firebase(new Firebase(galleryUrl));
 
 
-                    }
+            $scope.home.auth.$getCurrentUser().then((user) => {
+
+                if (user == null) {
+                    $scope.home.isLoadFinished = true;
+                    return;
+                }
+                $scope.home.Breedership($scope.home.FireProcess(user.email)).then(() => {
+                    $scope.home.isLoadFinished = true;
                 })
+            })
 
+            $scope.remove = (key) => {
+                $scope.gallery.$remove(key).then(() => {
+                    $state.go('^');
+                });
             }
         },
         link: (scope:IPhotoGallery, element:ng.IAugmentedJQuery, attrs:ng.IAttributes) => {

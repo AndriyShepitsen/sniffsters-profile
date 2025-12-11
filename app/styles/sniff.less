@@ -1,0 +1,980 @@
+/**********************
+       IMPORTS
+***********************/
+@import "animate";
+@import "animate-view";
+@import "bootstrap-additions.min.css";
+@import "file-upload";
+@import "LessComponents/elements";
+@import "LessComponents/footer";
+@import "LessComponents/functions";
+@import "LessComponents/home";
+@import "mydetails";
+@import "ng-animation";
+@import "photos";
+@import "puppies";
+@import "for-breeders";
+@import "messages";
+@import "cover";
+@import "adminpanel";
+
+/*************************
+  BOOTSTRAP CUSTOM STYLES
+**************************/
+.my-nav-content {
+  width: 1200px;
+  margin: 0 auto;
+}
+
+.my-content {
+  width: 1000px;
+  margin: 0px auto !important;
+}
+
+.logo-wrapper {
+  position: relative;
+  margin-bottom: -97px;
+  z-index: 99;
+}
+
+body {
+  min-width: 1200px;
+  font-family: arial, sans-serif !important;
+  font-size: 12px !important;
+  color: #3a3a3a;
+}
+
+.body-content {
+  background-color: white;
+  box-shadow: inset 0.5px 0.866px 1px 0px rgba(255, 255, 255, 0.004);
+  padding: 0px;
+  margin: 0px auto;
+}
+
+.middle-center {
+  display: inline-block;
+  margin: 100px;
+  position: relative;
+  top: 50%;
+  left: 40%;
+}
+
+.sniff-row {
+  //  margin-bottom: -100px;
+  //  min-heigth: 1000px;
+}
+
+.Rounded_Rectangle_2 {
+  border: 1px solid rgb(67, 80, 94);
+  border-radius: 17px;
+  background-image: -moz-linear-gradient(90deg, rgb(68, 77, 87) 0%, rgba(68, 77, 87, 0) 100%);
+  background-image: -webkit-linear-gradient(90deg, rgb(68, 77, 87) 0%, rgba(68, 77, 87, 0) 100%);
+  background-image: -ms-linear-gradient(90deg, rgb(68, 77, 87) 0%, rgba(68, 77, 87, 0) 100%);
+  box-shadow: inset 0.5px 0.866px 1px 0px rgba(255, 255, 255, 0.004);
+}
+
+.sniff-content-wrapper {
+  padding-top: 25px;
+  padding-bottom: 15px;
+  font-size: 14px !important;
+}
+
+.user-page-view {
+  margin-left: 15px;
+  width: 630px;
+}
+
+.btn-sniff-md {
+  font-family: arial, sans-serif;
+  width: 130px;
+  padding: 5px 3px;
+  font-size: 12px;
+}
+
+.cursor-p {
+  cursor: pointer;
+}
+
+.profile-wrapper {
+  background-color: white !important;
+  margin-top: 15px;
+  p {
+    font-size: 14px;
+  }
+}
+
+hr {
+  border-top-color: @colorFontDimmedL !important;
+}
+
+label {
+  margin-bottom: 0px;
+  margin-right: 5px;
+}
+
+/**********************
+ Font Styles
+***********************/
+.sniff-menu {
+  font-family: @font-sniff;
+  font-size: 18px;
+  color: @color-subhead !important;
+  &:hover {
+    color: @color-info !important;
+  }
+  &:active {
+    color: @color-info !important;
+  }
+  &:focus {
+    color: @color-info !important;
+  }
+  //  background-image: url(../img/paw.png);
+
+}
+
+.sniff-profile-menu {
+  font-family: @font-sniff;
+  font-weight: normal !important;
+  font-size: 18px;
+  color: @color-subhead;
+}
+
+.hello-user {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.sniff-head {
+  position: relative;
+  font-family: @font-sniff;
+  font-size: 22px;
+  color: @color-subhead !important;
+  font-weight: normal;
+  line-height: 18px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  margin-top: 0px;
+}
+
+.sniff-head-sm {
+  font-family: @font-sniff;
+  font-size: 18px !important;
+  color: @colorFontDimmed !important;
+  font-weight: normal !important;
+}
+
+h3 {
+  font-family: @font-sniff;
+  font-size: 22px;
+  margin-top: 5px;
+  color: @color-subhead !important;
+}
+
+.sniff-head-danger {
+  margin-top: 5px;
+  font-family: @font-sniff;
+  font-weight: normal !important;
+  font-size: 22px !important;
+  color: #a0403f !important;
+  line-height: 18px;
+  letter-spacing: 1px;
+}
+
+.sniff-head-info {
+  margin-top: 5px;
+  font-family: @font-sniff;
+  font-weight: normal !important;
+  font-size: 22px !important;
+  color: @color-info !important;
+  line-height: 18px;
+  letter-spacing: 1px;
+}
+
+h4 {
+  .subheader-style();
+}
+
+.breadcrumb {
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.sniff-subhead {
+  .subheader-style();
+}
+
+.form-control {
+  font-size: 12px !important;
+  font-family: arial, sans-serif;
+}
+
+input {
+  margin-top: 5px;
+}
+
+textarea {
+  font-size: 12px !important;
+  margin-top: 5px;
+  font-family: arial, sans-serif;
+}
+
+.right {
+  text-align: right;
+}
+
+.fa-fw {
+  font-size: .9em !important;
+}
+
+.light-gray {
+  color: @colorFontDimmed;
+}
+
+.no-l-pad {
+  padding-left: 0px;
+}
+
+.no-r-pad {
+  padding-right: 0px;
+}
+
+.no-pad {
+  padding-right: 0px;
+  padding-left: 0px;
+}
+
+.ml5 {
+  margin-left: 5px;
+}
+
+.mt15 {
+  margin-top: 15px;
+}
+
+.checkbox-sm {
+  margin-top: 0px !important;
+}
+
+/**********************
+ user profile
+***********************/
+.nav-profile-wrapper {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.nav-profile {
+  background-color: @colorLightShadow;
+  width: 100%;
+  margin-right: 15px;
+  margin-left: 15px;
+}
+
+.sidebar-width {
+  margin-right: -15px;
+}
+
+.profile-aside {
+  background-color: @colorLightBackground;
+  padding-top: 20px;
+}
+
+.profile-content {
+  padding-right: 0px;
+  padding-left: 0px;
+}
+
+.user-content {
+  margin-top: 15px
+}
+
+.user-container {
+  padding-left: 15px !important;
+}
+
+.content-wrapper {
+  margin-left: -15px;
+}
+
+/**********************
+     =Profile Form
+***********************/
+.profile-checkbox {
+  margin-top: 3px;
+}
+
+.slider-wrapper {
+  padding-right: 5px;
+}
+
+.btn-wrapper {
+  margin-top: 15px !important;
+  margin-bottom: 15px !important;
+}
+
+.btn-feedback-wrapper {
+  margin-top: 10px !important;
+  margin-right: 10px;
+}
+
+.a-profile-nav {
+  padding-right: 0px !important;
+}
+
+.nav-wrapper {
+  .nav-pills > li.active > a, .nav-pills > li.active > a:hover, .nav-pills > li.active > a:focus {
+    color: #f5f5f5 !important;
+    background-color: @color-info !important;
+  }
+}
+
+.a-admin {
+  color: @color-info !important;
+}
+
+.form-editPersonal {
+  margin-left: 5px !important;
+}
+
+.textMuted {
+  color: @colorFontDimmedL !important;
+}
+
+.maxSymb {
+  font-size: .9em;
+}
+
+.custom-col {
+  margin-right: 15px;
+}
+
+.h5Custom {
+  font-size: 1em;
+  font-weight: bold;
+  line-height: 1.2em;
+  margin-bottom: 5px;
+}
+
+/**********************
+     =Navigation
+***********************/
+
+.active-custom {
+  color: @color-info !important;
+}
+
+.active-aside {
+  background-color: @colorPills !important;
+  border-radius: 5px;
+  a {
+    color: @color-info !important;
+  }
+}
+
+/**********************
+ =Search bar
+***********************/
+
+.search-bar {
+  padding-top: 15px;
+  padding-bottom: 20px;
+}
+
+.search-bar-content {
+  background-color: #3d3d3b;
+  .dropdown-menu {
+    font-size: 12px;
+    max-height: 500px;
+    overflow: scroll;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .dropdown-menu > li > a {
+    border-top: 1px #ffffff solid;
+    border-bottom: 1px #ffffff solid;
+    &:hover {
+      background-color: #e4e4e4;
+      border-top: 1px #dbdee1 solid;
+      border-bottom: 1px #dbdee1 solid;
+    }
+  }
+  .caret {
+    color: #cacfd5 !important;
+    text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.2);
+  }
+  .caret:hover, .caret:focus, .caret:active, .caret.active {
+    color: #cacfd5 !important;
+  }
+}
+
+.align-left {
+  text-align: left !important;
+}
+
+.quick-search {
+  font-family: @font-sniff;
+  font-size: 26px;
+  font-weight: normal;
+  color: whitesmoke !important;
+  margin-left: 10px;
+  margin-right: 10px;
+  position: relative;
+  top: 7px;
+}
+
+.btn-fetch {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.fetch-group {
+  margin-left: 5px !important;
+  margin-right: 5px !important;
+}
+
+.sniff-collapse {
+  padding-top: 10px;
+}
+
+.logo-wrapper {
+  margin-left: 10px;
+}
+
+.navbar-sniff-content {
+  background-color: white;
+}
+
+.navbar-sniff {
+  background-color: pink;
+  margin-bottom: 0px;
+  border: 0px;
+}
+
+.search-bar-form {
+  width: 1100px;
+  margin: 0px auto;
+}
+
+.btn-group-fetch {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.search-dropdown {
+  width: 210px !important;
+}
+
+/**********************
+ sidebar
+***********************/
+.hCurrentLitters {
+  font-size: 50px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.check-out {
+  font-size: 14px;
+  font-style: italic;
+  position: absolute;
+  top: 145px;
+  left: 60px;
+  font-weight: 700;
+}
+
+.check-out-wrapper {
+  position: relative;
+  margin-top: 15px;
+}
+
+.btn-edit-litters {
+  position: relative;
+  top: 160px;
+}
+
+.panel-ad {
+  height: 220px;
+  border-radius: 15px;
+}
+
+.panel-litters {
+  background: url("../img/sidebar/litters2.png") no-repeat;
+  width: 315px;
+  height: 258px;
+}
+
+.panel-ad-heading {
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+.panel-body-litters {
+  padding-top: 0px;
+}
+
+.click-here {
+  font-weight: 700;
+  color: @defaultThemeColor;
+}
+
+.monthName {
+  font-weight: 700;
+  font-size: 58px !important;
+  font-family: 'Georgia', 'Courier New', Courier, 'Nimbus Mono L', monospace !important;
+}
+
+.meet-ups {
+  font-size: 16px !important;
+}
+
+
+/**********************
+ Authentication
+***********************/
+.looking-for {
+  font-size: 14px;
+}
+
+.pass-restriction {
+  font-size: 12px;
+}
+
+.p-or {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.h-sign-up {
+  font-family: @font-sniff;
+  font-size: 16px;
+  font-weight: normal;
+  color: @color-info !important;
+}
+
+.h-sign-up-white {
+  font-family: @font-sniff;
+  font-size: 16px;
+  font-weight: lighter !important;
+  color: #ffffff;
+}
+
+.margin-left-60 {
+  margin-left: 60px;
+  display: block;
+}
+
+.margin-left-150 {
+  margin-left: 150px;
+}
+
+.width-50 {
+  margin-top: 15px;
+  width: 50px;
+}
+
+.btn-facebook-login {
+  text-align: center;
+  font-weight: bold;
+}
+
+.fa-facebook {
+  margin-right: 5px;
+}
+
+.btn-logout {
+  cursor: pointer;
+}
+
+.input-user-name {
+  margin-bottom: 15px;
+  display: block;
+  width: 340px;
+}
+
+.ul-login {
+  line-height: 14px;
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+
+/**********************
+    =SearchResult
+***********************/
+/*#region =Search Result*/
+.searchResult {
+  font-weight: bold;
+}
+
+.sortBy {
+  margin-bottom: 10px;
+}
+
+.searchBreederDescription {
+  padding-right: 10px;
+}
+
+.li-follow {
+  margin-bottom: 15px;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+/**********************
+      =Follow
+***********************/
+.breederName {
+  margin-top: 0px !important;
+  margin-bottom: 2px !important;
+  font-weight: normal;
+  font-size: 18px;
+}
+
+.a-name {
+  color: @color-subhead;
+}
+
+.bone {
+  padding: 1px !important;
+}
+
+.thPictureSmall {
+  padding: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+.rating-container {
+  vertical-align: center !important;
+  padding-left: 10px;
+}
+
+.row-margin {
+  margin-right: 0px;
+  margin-left: 0px;
+}
+
+.li-margin {
+  margin-top: 5px;
+  margin-bottom: 5px;
+  line-height: 22px;
+}
+
+.no-b-margin {
+  margin-bottom: 0px;
+}
+
+.no-pad-margin {
+  margin: 0px !important;
+  padding: 0px 5px 0px 0px;
+}
+
+////////////////////////////////////////
+/* Some of these styles you can override, things like colors,
+ * however some styles are required for the structure, and are critical to this module behaving properly!
+ */
+
+/* Core component styles */
+.ng-image-crop {
+  text-align: center;
+  margin: 0 auto;
+  position: relative;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -o-user-select: none;
+  user-select: none;
+}
+
+/* Each of the 3 steps in the process are contained within sections */
+.ng-image-crop > section {
+}
+
+/* The cropping button */
+.ng-image-crop button {
+  margin-top: 10px;
+}
+
+/* The dashed cropping guideline */
+.ng-image-crop .cropping-guide {
+  display: block;
+  background: rgba(255, 255, 255, .3);
+  border: 2px dashed white;
+  position: absolute;
+  pointer-events: none;
+}
+
+/* The circular themed cropping guideline */
+.ng-image-crop--circle .cropping-guide {
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+}
+
+/* The canvas where the user positions the image via dragging and zooming */
+.ng-image-crop .cropping-canvas {
+  background: rgba(255, 255, 255, .3);
+  margin: 0 auto;
+  cursor: move;
+}
+
+/* The overlayed draggable zoom handle in the corner of the module */
+.ng-image-crop .zoom-handle {
+  display: block;
+  position: absolute;
+  bottom: 1px;
+  left: 1px;
+  background: rgba(255, 255, 255, 0.7);
+  width: 80px;
+  height: 80px;
+  cursor: move;
+  border-radius: 200px 50px;
+}
+
+/* The text within the zoom handle */
+.ng-image-crop .zoom-handle > span {
+  color: rgba(0, 0, 0, 0.5);
+  -webkit-transform: rotate(-45deg);
+  -moz-transform: rotate(-45deg);
+  -ms-transform: rotate(-45deg);
+  -o-transform: rotate(-45deg);
+  transform: rotate(-45deg);
+  display: block;
+  position: relative;
+  top: 32px;
+}
+
+.popover-delete {
+  max-width: 300px !important;
+  width: 160px !important;
+  padding-bottom: 15px;
+}
+
+.z-index-high {
+  z-index: 999;
+}
+
+.popover-register:extend(.popover) {
+  max-width: 300px !important;
+  width: 300px !important;
+  left: -175px !important;
+}
+
+.popover-login:extend(.popover) {
+  max-width: 300px !important;
+  width: 300px !important;
+  left: -175px !important;
+}
+
+.popover-arrow-register {
+  margin-left: 35px !important;
+}
+
+.popover-row {
+  margin-right: -5px !important;
+}
+
+.popover-title {
+  font-weight: bold !important;
+  font-family: @font-main;
+}
+
+/**********************
+     =Manage Account
+***********************/
+.change {
+  line-height: 20px;
+  width: 150px;
+}
+
+.table-invoices {
+  font-size: 12px !important;
+}
+
+.btn-invoice {
+  font-size: 11px !important;
+  padding: 2px 10px;
+}
+
+.label-invoice {
+  color: whitesmoke !important;
+  font-size: 11px !important;
+  padding: 2px 10px;
+}
+
+//input[type="checkbox"] {
+//  display: none;
+//}
+
+input[type="checkbox"] + label span {
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  margin: -1px 4px 0 0;
+  vertical-align: middle;
+  background: url(../imgdir/check_radio_sheet.png) left top no-repeat;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked + label span {
+  background: url(../imgdir/check_radio_sheet.png) -19px top no-repeat;
+}
+
+/**********************
+ Previous Puppies
+***********************/
+.panel-previous-puppies {
+  position: relative;
+  background: url("../img/sidebar/previous-puppies.png") no-repeat;
+  width: 300px;
+  height: 340px;
+  margin-top: 10px;
+}
+
+.previous {
+  position: relative;
+  width: 250px;
+  top: 76px;
+  left: 25px;
+}
+
+.avatar-previous {
+  position: absolute;
+  top: 100px;
+  left: 50px;
+}
+
+.add-previous {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-slider-left {
+  position: absolute;
+  display: block;
+  width: 41px;
+  height: 46px;
+  bottom: 120px;
+  left: -8px;
+  background: url("../img/sidebar/slider-left.png") no-repeat;
+}
+
+.btn-slider-right {
+  position: absolute;
+  bottom: 120px;
+  left: 267px;
+  display: block;
+  width: 41px;
+  height: 46px;
+  background: url("../img/sidebar/slider-right.png") no-repeat;
+}
+
+.save-previous {
+  position: absolute;
+  top: 100px;
+}
+
+/**********************
+ Buttons
+***********************/
+.btn-default {
+  color: rgb(255, 255, 255);
+  border-style: solid;
+  border-width: 1px;
+  border-color: rgb(162, 162, 162);
+  border-radius: 6px;
+  background: -moz-linear-gradient(#bbbbbb, #999c9e);
+  background: -webkit-linear-gradient(#bbbbbb, #999c9e);
+  background: -ms-linear-gradient(#bbbbbb, #999c9e);
+  box-shadow: inset 0.5px 0.866px 1px 0px #d3d3d3;
+  text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.2);;
+
+}
+
+.open > .dropdown-toggle.btn-default:hover {
+
+}
+
+.btn-default:hover, .btn-default:focus, .btn-default:active, .btn-default.active {
+  color: white;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #cecece;
+  border-radius: 6px;
+  background: -webkit-linear-gradient(#c9c9c9, #bbbbbb);
+  background: -moz-linear-gradient(#c9c9c9, #bbbbbb);
+  background: -ms-linear-gradient(#c9c9c9, #bbbbbb);
+  box-shadow: 0px 1px 1px 0px rgba(1, 11, 24, 0.34), inset;
+  text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+  text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.2);
+  border-style: solid;
+  border-width: 1px;
+  border-color: rgb(31, 113, 184);
+  border-radius: 6px;
+  background: -webkit-linear-gradient(#498cc6, #2779c1);
+  background: -moz-linear-gradient(#498cc6, #2779c1);
+  background: -ms-linear-gradient(#498cc6, #2779c1);
+  box-shadow: inset 0.5px 0.866px 1px 0px #78afdf;
+
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active, .btn-primary.active {
+  border: 1px solid #63a4dc;
+  border-radius: 6px;
+  background: -webkit-linear-gradient(#4d97d7, #3f83cd);
+  background: -moz-linear-gradient(#4d97d7, #3f83cd);
+  background: -ms-linear-gradient(#4d97d7, #3f83cd);
+  box-shadow: inset 0.5px 0.866px 1px 0px #78afdf;
+}
+
+.btn-danger {
+  text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.2);
+  border: 1px solid #d62342;
+  border-radius: 6px;
+  background: -webkit-linear-gradient(#da2243, #991f3f);
+  background: -moz-linear-gradient(#da2243, #991f3f);
+  background: -ms-linear-gradient(#da2243, #991f3f);
+  box-shadow: inset 0.5px 0.866px 1px 0px #b0576e;
+
+}
+
+.btn-danger:hover, .btn-danger:focus, .btn-danger:active, .btn-danger.active {
+  border: 1px solid #831b36;
+  border-radius: 6px;
+  background: -webkit-linear-gradient(#c9c9c9, #991f3f);
+  background: -moz-linear-gradient(#4d97d7, #991f3f);
+  background: -ms-linear-gradient(#c9c9c9, #991f3f);
+  box-shadow: inset 0.5px 0.866px 1px 0px #c64637;
+}
+
+.edit-pencil {
+  background: url("../img/profile/edit.png") no-repeat;
+  width: 17px;
+  height: 17px;
+  display: block;
+  &:hover {
+    background: url("../img/profile/edit-info.png") no-repeat;
+  }
+}
+
+.edit-pencil-info {
+  background: url("../img/profile/edit-info.png") no-repeat;
+  width: 17px;
+  height: 17px;
+  display: block;
+  &:hover {
+    background: url("../img/profile/edit.png") no-repeat;
+  }
+}
+
+.iconCheckmark {
+  color: white !important;
+}

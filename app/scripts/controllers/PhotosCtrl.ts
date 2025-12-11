@@ -1,91 +1,92 @@
-/// <reference path="IndexCtrl.ts" />
+// <reference path="HomeCtrl.ts" />
 /// <reference path="../models/IBreederProfile.ts" />
+/// <reference path="../../bower_components/DefinitelyTyped/underscore/underscore.d.ts" />
+/// <reference path="../../bower_components/DefinitelyTyped/firebase/firebase.d.ts" />
 
-interface IPhotosScope extends IMainScope {
-    photosCtrl:PhotosCtrl;
-    index:IndexCtrl;
-}
 class PhotosCtrl {
     public GalleriesNew:IGallery[];
-    public Galleries:IGallery[];
 
-    public SelectedGallery:IGallery;
-    public SelectedGalleryEdit:IGallery;
+    constructor(public $scope, public $filter, public $firebase, $stateParams, public $state, settings) {
+        $scope.home.menuIndex = 2;
 
-    constructor(public $scope:IPhotosScope, public $state:ng.ui.IStateService, public toastr:Toastr, public DataService:DataService, public CopyProfileService:CopyProfileService) {
-        $scope.index.menuIndex=2;
-
+        $scope.$watch("photosCtrl.GalleriesNew", () => {
+            for (var i = 0; i < this.GalleriesNew.length; i++) {
+                var gallery:IGallery = this.GalleriesNew[i];
+                if (!(
+                    typeof(gallery.Title) != 'undefined' && gallery.Title.length < 250
+                    )) {
+                    this.$scope.isOk = true;
+                    break;
+                } else {
+                    this.$scope.isOk = false;
+                }
+            }
+        }, true);
 
         var newGallery = new Gallery();
         this.GalleriesNew = new Array(newGallery);
 
         $scope.photosCtrl = this;
+        $scope.home.url = "photos";
 
-        $scope.index.url = "photos";
-        $scope.index.spinner = true;
-        DataService.getGalleries<IGallery>().then((data) => {
-//            Success
-            this.Galleries = data;
-        }, () => {
-//            Error
-            this.ShowError('Error in getting Photo Galleries from the server');
-        }).finally(() => {
 
-            $scope.index.spinner = false;
+        var galleriesUrl = $scope.home.MainUrl + 'breeders/' + $scope.home.FireProcess($stateParams.uname) + '/galleries';
+        $scope.galleries = $firebase(new Firebase(galleriesUrl));
+
+        $scope.newGalleries = [];
+
+        this.$scope.home.auth.$getCurrentUser().then((user) => {
+            if (user == null) {
+                $scope.home.isLoadFinished = true;
+                return;
+            }
+            this.$scope.home.Breedership(this.$scope.home.FireProcess(user.email)).then(() => {
+                $scope.home.isLoadFinished = true;
+            })
         })
+        $scope.onNewFileSelect = ($files, galleryId:string) => {
+            var photos = $scope.galleries.$child(galleryId).$child('photos');
+            console.log(galleryId);
+
+            $files.forEach((file)=> {
+                var reader = new FileReader();
+                reader.onload = (loadEvent)=> {
+                    var image = loadEvent.target.result;
+                    photos.$add({
+                        caption: 'picture1',
+                        file64: image
+                    });
+                }
+                reader.readAsDataURL(file);
+            })
+            photos.$save();
+        }
     }
 
     saveNewGalleries() {
-        var index = 0;
-        this.updateGallery(this.GalleriesNew, index);
+        this.$scope.newGalleries.forEach((gallery, index)=> {
+            if (gallery.Title === "") {
+                gallery.Title = "New Gallery";
+            }
+            var galleryShort = _.omit(gallery, 'Photos');
+            this.$scope.galleries.$add(galleryShort).then((key) => {
+                gallery.Photos.forEach((photo)=> {
+                    this.$scope.galleries.$child(key.name()).$child('Photos').$add(_.omit(photo, 'isSized'));
+                })
+            });
+        })
+        this.$scope.newGalleries = [];
     }
 
-    updateGallery(galleries:IGallery[], index:number) {
-        if (galleries.length==0) {
-            if (this.GalleriesNew.length == 0) {
-                this.GalleriesNew.push(new Gallery());
-            }
-            return;
-        }
-        var gallery = galleries[index];
-
-        this.DataService.updateGallery(gallery).then(() => {
-            this.GalleriesNew.splice(index, 1);
-            this.Galleries.push(gallery);
-
-
-            this.updateGallery(galleries, index);
-        })
+    cancelGalleries() {
+        this.$scope.newGalleries = [];
     }
 
     addGallery() {
-        this.GalleriesNew.push(new Gallery());
-    }
-
-    setSelectedGallery(galid:number) {
-        this.SelectedGallery = this.Galleries[galid];
-        this.$state.go('profile.photos2.galleries', {'id': galid});
-//        console.log(this.SelectedGallery);
-    }
-
-    ShowSuccess(note:string) {
-
-        this.toastr.info(note);
-    }
-
-    ShowError(note:string) {
-        this.toastr.error(note);
-    }
-
-    CreateSelectedGalleryClone() {
-        this.SelectedGalleryEdit = new Gallery();
-        for (var key in this.SelectedGallery) {
-            if (this.SelectedGallery.hasOwnProperty(key)) {
-                this.SelectedGalleryEdit[key] = this.SelectedGallery[key];
-            }
-        }
-//        console.log(this.SelectedGalleryEdit);
-//        console.log(this.SelectedGallery);
-//        return dolly;
+        this.$scope.addGallTemplate = true;
+        var gallery = new Gallery();
+        gallery.Title = "My New Photo Gallery";
+        gallery.isTemp = true;
+        this.$scope.newGalleries.unshift(gallery);
     }
 }

@@ -1,35 +1,50 @@
-<div class="well">
-	<div class="row">
-		<div class="col-xs-10">
-			<h3 class="content text-center">
-				{{photosCtrl.SelectedGallery.Title | uppercase}}
-			</h3>
-		</div>
-		<div class="col-xs-1">
-
-			<button class="btn btn-edit" data-toggle="tooltip" data-placement="left" title="Edit this gallery" ui-sref=".edit">
-				<i class="fa fa-pencil"></i>
-			</button>
-		</div>
-		<div class="col-xs-1">
-			<button class="btn btn-del" data-toggle="tooltip" data-placement="left" title="Delete this gallery" ng-click="delGallery()">
-				<i class="fa fa-trash-o"></i>
-			</button>
-		</div>
+<div>
+	<div ng-hide="home.isLoadFinished">
+		<sv-spinner></sv-spinner>
 	</div>
-	<div class="row">
-		<div class="col-xs-12">
-			<ul class="list-unstyled list-inline">
-				<li class="col-xs-12 shuffle-animation"  ng-repeat="p in photosCtrl.SelectedGallery.Photos">
-					<div class="thumbnail">
-						<img ng-src="{{('imgdir/'+index.Id+'/'+photosCtrl.SelectedGallery.Id+'/'+p.FilePath) | spacesToDashes}}">
+	<ol class="breadcrumb" ng-hide="!home.isOwner">
+		<li><a ui-sref="^">Photo Galleries</a></li>
+		<li class="active">{{gallery.Title}}</li>
+	</ol>
+	<ul class="list-inline text-right btn-wrapper" ng-hide="!home.isOwner">
+		<!--<button class="btn btn-share " data-toggle="tooltip" data-placement="left" title="Share this gallery"-->
+		<!--ng-show="gallery.isTemp"-->
+		<!--ng-click="shareGallery()">-->
+		<!--<i class="fa fa-share"></i>-->
+		<!--</button>-->
+		<li>
+			<button class="btn btn-link btn-del"
+			        data-toggle="tooltip" data-placement="left" title="Delete this gallery"
+			        data-content="{{popover.content}}"
+			        data-template="../views/modals/delete-confirmation.html"
+			        data-animation="am-flip-x"
+			        bs-popover="popoverDelete">
+				Delete gallery
+			</button>
+		</li>
+		<li>
+			<a class="edit-pencil btn-edit " data-toggle="tooltip" data-placement="left" title="Edit this gallery"
+			   ui-sref=".edit">
+			</a>
+		</li>
+	</ul>
+	<div class="slider-wrapper" sv-slider h="1200">
+		<h3 class="text-center sniff-head-info">
+			{{gallery.Title | uppercase}}
+		</h3>
+		<hr/>
+		<ul class="list-unstyled list-inline">
+			<li class="col-xs-12 shuffle-animation"
+			    ng-repeat="p in gallery.Photos">
+				<div class="thumbnail">
 
-						<div class="caption">
-							<h4>{{p.Caption}}</h4>
-						</div>
+					<img ng-src="{{p.file64}}">
+
+					<div class="caption">
+						<h4>{{p.caption}}</h4>
 					</div>
-				</li>
-			</ul>
-		</div>
+				</div>
+			</li>
+		</ul>
 	</div>
 </div>

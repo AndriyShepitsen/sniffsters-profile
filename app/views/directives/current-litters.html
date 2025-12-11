@@ -1,0 +1,13 @@
+<div class="panel-litters text-center">
+<button class="btn btn-default btn-sniff-md btn-edit-litters" ng-show="home.isOwner"
+	        ui-sref="user.profile.puppies3">
+		Edit
+	</button>
+	<div class="check-out-wrapper"
+	     ng-hide="home.isOwner">
+		<a class="check-out"
+		   ui-sref="user.profile.puppies3">
+			Check out our current puppies >
+		</a>
+	</div>
+</div>

@@ -1,84 +1,94 @@
-<div class="well">
-	<div class="row">
-		<div class="col-xs-12">
+<div ng-hide="!home.isOwner">
+	<ol class="breadcrumb">
+		<li><a ui-sref="user.profile.photos2">Photo Galleries</a></li>
+		<li><a ui-sref="^">{{gallery.Title}}</a></li>
+		<li class="active">Edit</li>
+	</ol>
+	<div class="btn-wrapper text-right">
+		<button ui-sref="^" class="btn btn-link">Cancel</button>
+		<button class="btn btn-link pull-right"
+		        data-toggle="tooltip" data-placement="left" title="Save Gallery Changes"
+		        ng-disabled="files.length==0 && form.$pristine"
+		        ng-click="saveGallery(); form.$setPristine(); location.$setPristine(); specifics.$setPristine();">
+			Save
+		</button>
+	</div>
+	<div class="slider-wrapper" sv-slider h="1200">
+		<form class="form" name="form" id="form" novalidate>
 			<div class="form-group">
-				<label>Gallery Title:</label>
+				<label class="sniff-subhead">Gallery Title:</label>&nbsp<span class="textMuted">Required</span>
+					<span ng-show="form.galTitleEdit.$error.maxlength"
+					      class="text text-danger pull-right  maxSymb">Max 50 symbols!</span>
 
 				<div class="row">
 					<div class="col-xs-11">
-						<input type="text" class="form-control" ng-model="photosCtrl.SelectedGalleryEdit.Title">
+						<input type="text"
+						       placeholder="Gallery Title"
+						       name="galTitleEdit"
+						       class="form-control"
+						       ng-model="gallery.Title"
+						       ng-class="{inputEmpty:!gallery.Title}"
+						       ng-maxLength="50"
+						       required>
 					</div>
-
 					<div class="col-xs-1">
-						<button class="btn pull-right btn-save" data-toggle="tooltip" data-placement="left"
-						        title="Save Caption" ng-click="updateTitle(photosCtrl.SelectedGalleryEdit.Title)"><i
-								class="fa fa-save"></i></button>
+						<button class="btn pull-right btn-save"
+						        data-toggle="tooltip" data-placement="left" title="Save Gallery Title"
+						        ng-disabled="form.galTitleEdit.$invalid || form.$pristine"
+						        ng-click="saveTitle(); form.$setPristine();">
+							<i class="fa fa-save"></i>
+						</button>
 					</div>
 				</div>
 			</div>
-		</div>
-	</div>
-	<div class="row">
-		<ul class="list-unstyled ">
-			<li class="col-xs-12 shuffle-animation" ng-repeat="p in photosCtrl.SelectedGalleryEdit.Photos">
-				<button class="btn pull-right btn-del-pic" data-toggle="tooltip" data-placement="left"
-				        title="Delete this picture" ng-click="delete(p,$index)"><i class="fa fa-trash-o"></i>
-				</button>
-				<div class="thumbnail">
-					<img class="puppyPic"
-					     ng-src="{{('imgdir/'+index.Id+'/'+photosCtrl.SelectedGalleryEdit.Id+'/'+p.FilePath) | spacesToDashes}}">
+			<ul class="list-unstyled row">
+				<li class="col-xs-12 shuffle-animation"
+				    ng-repeat="(key,p) in gallery.Photos">
+					<button class="btn pull-right btn-del-pic"
+					        data-toggle="tooltip" data-placement="left" title="Delete this picture"
+					        data-content="{{popover.content}}"
+					        data-template="../views/modals/delete-confirmation.html"
+					        data-animation="am-flip-x"
+					        bs-popover="popoverDelete">
+						<i class="fa fa-trash-o"></i>
+					</button>
+					<div class="thumbnail">
+						<img class="puppyPic"
+						     ng-src="{{p.file64}}">
 
-					<div class="row">
-						<div class="col-xs-11">
-							<input type="text" class="form-control" ng-model="p.Caption">
-						</div>
-
-						<div class="col-xs-1">
-							<button class="btn pull-right btn-save" data-toggle="tooltip" data-placement="left"
-							        title="Save Caption" ng-click="update(p)"><i class="fa fa-save"></i>
-							</button>
+						<div class="form-group">
+						<span ng-show="form.picCap.$error.maxlength"
+						      class="text text-danger pull-right  maxSymb">
+							Max 250 symbols!
+						</span>
+							<input type="text"
+							       class="form-control"
+							       name="picCap"
+							       ng-model="p.caption"
+							       ng-class="{inputEmpty:!p.caption}"
+							       ng-maxlength="250"/>
 						</div>
 					</div>
-				</div>
-			</li>
-		</ul>
+				</li>
+			</ul>
+		</form>
+
+		<sv-image-upload
+				files="files"
+				is-mult="true"
+				file-size="3000000"
+				btn-title="Browse">
+		</sv-image-upload>
 	</div>
-
-
-	<div class="panel panel-default panel-file-upload">
-		<div class="row">
-			<div class="col-xs-12">
-				<div class="text-muted">Photo 3MB max JPG, PNG, GIF</div>
-				<div class="text-center dropFilesHere" ng-file-drop="onFileSelect($files)"
-				     ng-file-drag-over-class="optional-css-class"
-				     ng-show="dropSupported">
-					<img class="dragPhotosImg" src="../../img/photo-icon.png" alt="">
-
-					<p class="">
-						Drag photos here
-					</p>
-				</div>
-			</div>
-		</div>
-		<br/>
-		<div class="row">
-			<div class="col-xs-12 text-center">
-				<div ng-file-drop-available="dropSupported=true"
-				     ng-show="!dropSupported">HTML5 Drop File is not supported!
-				</div>
-				<label class="fileContainer">
-					<button class="btn btn-primary">Choose Files</button>
-					<input class="chooseFilesButton" type="file" ng-file-select="onFileSelect($files)" multiple>
-				</label>
-
-			</div>
-		</div>
+	<div class="btn-wrapper">
+		<a ui-sref="^" class="btn btn-default btn-sniff-md">Cancel</a>
+		<button class="btn btn-primary btn-sniff-md ml5"
+		        data-toggle="tooltip" data-placement="left" title="Save Gallery Changes"
+		        ng-disabled="files.length==0 && form.$pristine"
+		        ng-click="saveGallery(); form.$setPristine(); location.$setPristine(); specifics.$setPristine();">
+			Save
+		</button>
 	</div>
-
-
-	<a ui-sref="^" class="btn btn-default">Cancel</a>
-	<button class="btn btn-info" ng-click="">Save</button>
-
 </div>
 
 

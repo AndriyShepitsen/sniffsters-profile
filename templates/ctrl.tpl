@@ -1,23 +1,16 @@
-/// <reference path="IndexCtrl.ts" />
+/// <reference path="HomeCtrl.ts" />
 
-interface I#name#Scope extends IMainScope {
-    #lname#:#name#Ctrl;
-    ctrl:IndexCtrl;
-}
 class #name#Ctrl {
 
-    constructor(public $scope:I#name#Scope , public $state:ng.ui.IStateService,public toastr:Toastr, public DataService:DataService, public CopyProfileService:CopyProfileService) {
+    constructor(public $scope, public $state:ng.ui.IStateService, public toastr:Toastr, public $firebase) {
         $scope.#lname# = this;
     }
 
-
      ShowSuccess(note:string) {
-
         this.toastr.info(note);
         }
 
      ShowError(note:string) {
         this.toastr.error(note);
         }
-
 }
